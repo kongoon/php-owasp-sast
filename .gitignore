@@ -1,0 +1,25 @@
+# PHP
+vendor/
+composer.lock
+*.log
+*.cache
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+.phpunit.result.cache
+tests/_output/
+tests/_support/_generated/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.tmp

@@ -1,0 +1,22 @@
+rules:
+  - id: PHP-OWASP-001
+    name: "SQL Injection"
+    severity: CRITICAL
+    rationale: "Untrusted data used in SQL query can lead to full database compromise."
+    cwe: 89
+    pattern:
+      type: taint
+      sources: ["_GET", "_POST", "_COOKIE", "_REQUEST"]
+      sinks: ["mysqli_query", "pdo->query", "pdo->prepare"]
+      sanitizers: ["mysqli_real_escape_string", "intval"]
+
+  - id: PHP-OWASP-002
+    name: "Cross-Site Scripting (XSS)"
+    severity: HIGH
+    rationale: "Unsanitized user input reflected in HTML can lead to session hijacking."
+    cwe: 79
+    pattern:
+      type: taint
+      sources: ["_GET", "_POST", "_COOKIE", "_REQUEST"]
+      sinks: ["echo", "print"]
+      sanitizers: ["htmlspecialchars", "htmlentities"]
